@@ -13,7 +13,7 @@ from typing import TYPE_CHECKING, Any
 import numpy as np
 
 from mace_jax.modules.wrapper_ops import CuEquivarianceConfig
-from mace_jax.nnx_utils import state_to_serializable_dict
+#from mace_jax.nnx_utils import state_to_pure_dict
 
 warnings.filterwarnings(
     'ignore',
@@ -235,6 +235,7 @@ def main():
     config['torch_model_class'] = torch_model.__class__.__name__
 
     _, state, _ = convert_model(torch_model, config)
+    #variables = state_to_pure_dict(state)
     variables = state_to_serializable_dict(state)
 
     params_bytes = serialization.to_bytes(variables)
